@@ -10,8 +10,8 @@ import { json } from '../lib/http.js';
 const REST = process.env.FINNHUB_REST_URL || 'https://finnhub.io/api/v1';
 const OPEN_TTL_S = 60;
 const CLOSED_TTL_S = 600;
-const BATCH = 8;
-const GAP_MS = Number(process.env.QUOTE_GAP_MS ?? 300);
+const BATCH = 4;
+const GAP_MS = Number(process.env.QUOTE_GAP_MS ?? 500);
 
 let cache = { at: 0, ttl: 0, body: null };
 const lastGood = {};
@@ -34,11 +34,17 @@ async function refresh(key) {
     market = { isOpen: !!m.isOpen, session: m.session || null };
   } catch { /* keep the previous status */ }
 
+  const closed = market && !market.isOpen && !market.session;
   const quotes = {};
+  // While the market is closed, prices don't move: reuse what we have and only
+  // fetch symbols we're missing. Missing symbols go first either way.
+  const todo = SYMBOLS.filter((s) => !(closed && lastGood[s]));
+  todo.sort((a, b) => (lastGood[a] ? 1 : 0) - (lastGood[b] ? 1 : 0));
+  for (const s of SYMBOLS) if (!todo.includes(s)) quotes[s] = lastGood[s];
   let limited = 0;
-  for (let i = 0; i < SYMBOLS.length; i += BATCH) {
+  for (let i = 0; i < todo.length; i += BATCH) {
     if (i) await sleep(GAP_MS);
-    await Promise.all(SYMBOLS.slice(i, i + BATCH).map(async (s) => {
+    await Promise.all(todo.slice(i, i + BATCH).map(async (s) => {
       try {
         const q = await finnhub(`/quote?symbol=${encodeURIComponent(s)}`, key);
         if (q && typeof q.c === 'number' && q.t) {
@@ -54,8 +60,8 @@ async function refresh(key) {
     }));
   }
 
-  const ttl = market && !market.isOpen && !market.session ? CLOSED_TTL_S : OPEN_TTL_S;
-  const body = { asOf: Date.now(), market, quotes, rateLimited: limited };
+  const ttl = closed ? CLOSED_TTL_S : OPEN_TTL_S;
+  const body = { asOf: Date.now(), market, quotes: Object.fromEntries(SYMBOLS.map((s) => [s, quotes[s]])), rateLimited: limited };
   // If Finnhub throttled us, try again sooner than a full TTL but not right away.
   cache = { at: Date.now(), ttl: limited ? Math.min(ttl, 90) : ttl, body };
   return cache;

@@ -4,12 +4,13 @@ import { WebSocketServer } from 'ws';
 import assert from 'node:assert/strict';
 import { SYMBOLS } from '../lib/watchlist.js';
 
-let throttle = false, marketOpen = true;
+let throttle = false, marketOpen = true, quoteCalls = 0;
 const rest = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   assert.equal(u.searchParams.get('token'), 'test-key');
   res.setHeader('Content-Type', 'application/json');
   if (u.pathname.endsWith('/stock/market-status')) return res.end(JSON.stringify({ isOpen: marketOpen, session: marketOpen ? 'regular' : null }));
+  quoteCalls++;
   if (throttle) { res.statusCode = 429; return res.end('{}'); }
   const s = u.searchParams.get('symbol');
   res.end(JSON.stringify({ c: 100 + s.length, d: 1, dp: 1, pc: 99 + s.length, h: 0, l: 0, t: 1765500000 }));
@@ -58,9 +59,11 @@ throttle = false;
 console.log('rate-limit fallback ok');
 
 // 2c. Market closed: longer cache
-marketOpen = false; quotes.__test.expire();
+marketOpen = false; quotes.__test.expire(); quoteCalls = 0;
 const r3 = await quotes.GET();
 assert.match(r3.headers.get('cache-control'), /s-maxage=600/);
+assert.equal(quoteCalls, 0, 'closed market reuses cached quotes');
+assert.equal(Object.keys((await r3.json()).quotes).length, SYMBOLS.length);
 marketOpen = true;
 console.log('closed-market cache ok');
 
