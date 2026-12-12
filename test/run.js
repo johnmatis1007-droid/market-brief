@@ -28,6 +28,7 @@ process.env.FINNHUB_REST_URL = `http://127.0.0.1:${rest.address().port}`;
 process.env.FINNHUB_WS_URL = `ws://127.0.0.1:${wss.address().port}`;
 process.env.STREAM_LIFETIME_MS = '2500';
 process.env.QUOTE_GAP_MS = '0';
+process.env.QUOTE_MAX_CALLS = '100';
 
 const quotes = await import('../api/quotes.js');
 const stream = await import('../api/stream.js');
@@ -76,6 +77,19 @@ assert.ok(out.includes('event: trades'));
 assert.ok(out.includes('"reconnect"'));
 assert.ok(!out.includes('test-key'));
 console.log('stream ok:', (out.match(/event: trades/g) || []).length, 'trade batches');
+
+// 4. Call cap: a refresh makes at most QUOTE_MAX_CALLS calls; the next one fills in
+process.env.QUOTE_MAX_CALLS = '20';
+const q2 = await import('../api/quotes.js?cap');
+quoteCalls = 0;
+const c1 = await (await q2.GET()).json();
+assert.equal(quoteCalls, 20);
+assert.equal(SYMBOLS.filter((s) => c1.quotes[s].price != null).length, 20);
+q2.__test.expire(); quoteCalls = 0;
+const c2 = await (await q2.GET()).json();
+assert.equal(quoteCalls, 20);
+assert.ok(SYMBOLS.every((s) => c2.quotes[s].price != null));
+console.log('call cap ok');
 
 rest.close(); wss.close();
 console.log('all tests passed');
