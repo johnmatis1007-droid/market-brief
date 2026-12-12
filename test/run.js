@@ -4,11 +4,13 @@ import { WebSocketServer } from 'ws';
 import assert from 'node:assert/strict';
 import { SYMBOLS } from '../lib/watchlist.js';
 
+let throttle = false, marketOpen = true;
 const rest = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   assert.equal(u.searchParams.get('token'), 'test-key');
   res.setHeader('Content-Type', 'application/json');
-  if (u.pathname.endsWith('/stock/market-status')) return res.end(JSON.stringify({ isOpen: true, session: 'regular' }));
+  if (u.pathname.endsWith('/stock/market-status')) return res.end(JSON.stringify({ isOpen: marketOpen, session: marketOpen ? 'regular' : null }));
+  if (throttle) { res.statusCode = 429; return res.end('{}'); }
   const s = u.searchParams.get('symbol');
   res.end(JSON.stringify({ c: 100 + s.length, d: 1, dp: 1, pc: 99 + s.length, h: 0, l: 0, t: 1765500000 }));
 }).listen(0);
@@ -24,6 +26,7 @@ await new Promise((r) => setTimeout(r, 100));
 process.env.FINNHUB_REST_URL = `http://127.0.0.1:${rest.address().port}`;
 process.env.FINNHUB_WS_URL = `ws://127.0.0.1:${wss.address().port}`;
 process.env.STREAM_LIFETIME_MS = '2500';
+process.env.QUOTE_GAP_MS = '0';
 
 const quotes = await import('../api/quotes.js');
 const stream = await import('../api/stream.js');
@@ -45,6 +48,21 @@ assert.ok(SYMBOLS.every((s) => typeof body.quotes[s].price === 'number'));
 assert.equal(body.market.isOpen, true);
 assert.match(r.headers.get('cache-control'), /s-maxage=60/);
 console.log(`quotes ok: ${SYMBOLS.length} symbols`);
+
+// 2b. Rate limited on refresh: keeps last good prices, marked stale
+throttle = true; quotes.__test.expire();
+const r2 = await (await quotes.GET()).json();
+assert.equal(r2.rateLimited, SYMBOLS.length);
+assert.ok(SYMBOLS.every((s) => typeof r2.quotes[s].price === 'number' && r2.quotes[s].stale));
+throttle = false;
+console.log('rate-limit fallback ok');
+
+// 2c. Market closed: longer cache
+marketOpen = false; quotes.__test.expire();
+const r3 = await quotes.GET();
+assert.match(r3.headers.get('cache-control'), /s-maxage=600/);
+marketOpen = true;
+console.log('closed-market cache ok');
 
 // 3. Stream: trades arrive, then it closes itself for reconnect
 const sr = await stream.GET(new Request('http://x/api/stream'));
