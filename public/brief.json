@@ -177,6 +177,24 @@
    "https://marketparquet.com/guides/market-data-api-pricing",
    "Press",
    "checked Nov 8, 2026"
+  ],
+  "census10": [
+   "Census: New Residential Construction, October 2026 (full tables)",
+   "https://www.census.gov/construction/nrc/pdf/newresconst_202610.pdf",
+   "Primary",
+   "Nov 18, 2026"
+  ],
+  "umbrex": [
+   "Umbrex benchmark citing FDA CDER first-cycle data",
+   "https://umbrex.com/benchmarks/pharmaceutical-industry/approval-outcomes/",
+   "Press",
+   "2026"
+  ],
+  "secsub": [
+   "SEC EDGAR submissions API (UNH example)",
+   "https://data.sec.gov/submissions/CIK0000731766.json",
+   "Primary",
+   "Nov 30, 2026"
   ]
  },
  "SECTORS": [
@@ -862,5 +880,145 @@
   "health": "XLV",
   "multi": "REZ",
   "market": "SPY"
- }
+ },
+ "SPEC": [
+  {
+   "sector": "Multifamily housing",
+   "t": "Apartment construction may be turning back up, which could cap rents in 2028",
+   "conf": "Low to medium",
+   "data": [
+    "census10"
+   ],
+   "method": "Compare 5+ unit starts, completions and units under construction with a year earlier. Starts today become completions roughly two years out (typical build time; my assumption).",
+   "numbers": [
+    "5+ unit starts: 433K annual rate in Oct 2026 vs 355K a year earlier (+22%) and +25.5% vs September",
+    "5+ unit completions: 362K, down 9% from a year earlier",
+    "Units under construction: 674K, down 3.2%; permits flat at 475K"
+   ],
+   "edge": "The consensus story is a long rent recovery because supply is drying up. If starts keep rising, the supply drought ends sooner than expected and 2028 rent growth for Sun Belt-heavy REITs could disappoint.",
+   "wrong": "November and December starts fall back toward 355K. One preliminary month is noisy and often revised.",
+   "next": "Dec 17: November housing starts",
+   "tickers": [
+    "MAA",
+    "CPT",
+    "VMRK",
+    "UDR",
+    "ESS"
+   ]
+  },
+  {
+   "sector": "Multifamily housing",
+   "t": "Owning now costs about 57% more than renting, up from 47% a year ago",
+   "conf": "Medium",
+   "data": [
+    "rw",
+    "apts"
+   ],
+   "method": "Monthly cost to buy the median existing home ($409,400, NAR) with 20% down at the 30-year rate (7.23%, Freddie Mac), plus taxes and insurance at 1.5% of price a year (my assumption). Compare with the average apartment rent ($1,750, Apartments.com).",
+   "numbers": [
+    "Owning: about $2,742 a month ($2,230 loan payment + $512 taxes and insurance)",
+    "Renting: $1,750 a month, so owning costs 1.57x",
+    "A year ago (6.22% rate, rent about $1,722): about $2,524, or 1.47x"
+   ],
+   "edge": "A widening gap keeps renters from buying, which supports occupancy and lease renewals (UDR reported record 52% retention). Markets may underrate how sticky renters stay while mortgage rates sit above 7%.",
+   "wrong": "Mortgage rates fall sharply, or home prices drop enough to close the gap. Also, a median house and an average apartment are different products, so the ratio is a rough gauge.",
+   "next": "Weekly: Freddie Mac rate every Thursday",
+   "tickers": [
+    "VMRK",
+    "MAA",
+    "UDR",
+    "INVH",
+    "AMH"
+   ]
+  },
+  {
+   "sector": "Market backdrop",
+   "t": "Rent inflation should keep cooling, which undercuts the case for more Fed hikes",
+   "conf": "Low to medium",
+   "data": [
+    "bls",
+    "rp",
+    "apts"
+   ],
+   "method": "Compare the CPI rent index, which reflects all existing leases, with new-lease market rents. CPI rent usually trails market rents by several quarters (a commonly cited pattern; not tested here).",
+   "numbers": [
+    "CPI rent of primary residence: +3.0% y/y (November)",
+    "New-lease rents: +1.7% y/y (RealPage) and +1.6% (Apartments.com)",
+    "Shelter is about a third of CPI; overall CPI is +3.7% y/y"
+   ],
+   "edge": "If CPI rent drifts toward 2% through 2027, core inflation cools on its own. The Fed’s projection of two more hikes could be revised down, which would help rate-sensitive groups such as REITs.",
+   "wrong": "Market rents re-accelerate, or inflation outside housing (food, energy, services) rises enough to offset it.",
+   "next": "Jan 2027: December CPI",
+   "tickers": [
+    "REZ",
+    "SPY"
+   ]
+  },
+  {
+   "sector": "Healthcare",
+   "t": "On growth-adjusted valuation, healthcare looks cheaper than the S&P 500 despite its record P/E",
+   "conf": "Low",
+   "data": [
+    "reut"
+   ],
+   "method": "Divide forward P/E by expected 2027 earnings growth for the sector and the index (a PEG-style ratio).",
+   "numbers": [
+    "Healthcare: about 20x forward earnings / 22% expected growth = 0.91",
+    "S&P 500: 17.1x / 16.4% = 1.04"
+   ],
+   "edge": "Headlines stress the record P/E, but per unit of expected growth the sector is cheaper than the market.",
+   "wrong": "The 22% growth rests on a rebound from under 3% this year (a low base) and on a few large names; the top three are 34% of the sector. If 2027 estimates get cut, the advantage disappears.",
+   "next": "Late January: Q4 earnings and 2027 guidance",
+   "tickers": [
+    "XLV",
+    "LLY",
+    "JNJ",
+    "ABBV"
+   ]
+  },
+  {
+   "sector": "Healthcare",
+   "t": "FDA catalyst scorecard: build our own base rate for decision dates",
+   "conf": "Low",
+   "data": [
+    "lsd",
+    "umbrex"
+   ],
+   "method": "Track every FDA decision date on the calendar and record approve, reject or delay, plus the stock’s move against XBI over the next five days. Public base rates don’t answer this directly: in 2025, 85% of novel drugs that were approved got there on the first review cycle, but that is not the odds of approval on a given date.",
+   "numbers": [
+    "Dec 17: Corcept relacorilant (resubmission)",
+    "Dec 18: Camurus CAM2029 (second resubmission)",
+    "Dec 22 to 30: Mineralys, Arcellx/Gilead, Praxis, Viatris, Cogent"
+   ],
+   "edge": "Resubmissions after a rejection may carry different odds and reactions than first reviews. A scorecard built over a few months would show whether that is true for small and mid-cap names.",
+   "wrong": "Too few events to say anything for months. Needs historical prices, which the free Finnhub plan lacks for US stocks.",
+   "next": "Dec 17: first scorecard entry",
+   "tickers": [
+    "GILD"
+   ]
+  },
+  {
+   "sector": "Healthcare",
+   "t": "Coming next: insider buying after the Medicare Advantage selloff",
+   "conf": "Not run yet",
+   "data": [
+    "secsub"
+   ],
+   "method": "Read Form 4 filings from SEC EDGAR for insurers hit by the CMS proposals and separate open-market buys (code P) from awards and tax sales. Insider buying after sharp drops has been a modest signal historically.",
+   "numbers": [
+    "UNH filed Form 4s on Nov 13 and Nov 23; HUM filed three on Nov 12",
+    "The filing type alone doesn’t say whether they were buys or awards; the next step parses each filing"
+   ],
+   "edge": "Clusters of open-market buys would suggest insiders think the selloff overshot.",
+   "wrong": "The filings turn out to be routine awards or tax withholding.",
+   "next": "Next edition",
+   "tickers": [
+    "UNH",
+    "HUM",
+    "CVS",
+    "ELV",
+    "CNC"
+   ]
+  }
+ ]
 }

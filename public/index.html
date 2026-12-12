@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Market brief</title>
-<meta name="claude:search" content="A market intelligence app that organizes the week's healthcare and multifamily housing news by event type, such as policy rules, clinical data, filings and housing data. Each event keeps verified facts, company claims and analyst opinion apart, cites the primary source, and flags single-source items. Includes verified ticker coverage lists, an upcoming events calendar, a method and gaps page, and a question box. Similar to a Bloomberg-style research brief or news dashboard.">
+<meta name="claude:search" content="A market intelligence app that organizes the week's healthcare and multifamily housing news by event type, such as policy rules, clinical data, filings and housing data. Each event keeps verified facts, company claims and analyst opinion apart, cites the primary source, and flags single-source items. Includes a clearly labeled Speculation tab of data-driven hypotheses, verified ticker coverage lists, an upcoming events calendar, a method and gaps page, and a question box. Similar to a Bloomberg-style research brief or news dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 #bench span{background:light-dark(#ffffff,#0b1726);color:var(--ink);border-radius:8px;padding:3px 10px}
 .q{font-variant-numeric:tabular-nums;margin-inline-start:4px}.up{color:var(--bull)}.dn{color:var(--bear)}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.specban{background:var(--card);border-inline-start:6px solid var(--acc);border-radius:12px;padding:16px 18px;margin-bottom:18px}.specban p{margin:6px 0 0;max-width:75ch}.m{margin:0;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -121,12 +122,12 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <script>
 {
-let FIGS,S,SECTORS,COVER,UNVER,CAL,PROV;
+let FIGS,S,SECTORS,COVER,UNVER,CAL,PROV,SPEC;
 const $=id=>document.getElementById(id);
 async function boot(){
 let d;
 try{const r=await fetch('/brief.json',{cache:'no-cache'});d=await r.json()}catch(e){$('views').textContent='Could not load the brief. Try reloading.';return}
-({FIGS,S,SECTORS,COVER,UNVER,CAL,PROV}=d);
+({FIGS,S,SECTORS,COVER,UNVER,CAL,PROV}=d);SPEC=d.SPEC||[];
 document.querySelector('h1').textContent=d.headline;
 document.querySelector('.asof').textContent=d.edition+'. Built from filings and official data first, news second.';
 document.title='Market brief';
@@ -162,6 +163,18 @@ const types=[...new Set(s.events.map(e=>e.type))];
 return `<section class="view" id="${s.id}"><h2>${s.name}</h2><p class="take">${s.take}</p>
 ${types.map(t=>`<h4 class="grp">${t}</h4><div class="events">${s.events.filter(e=>e.type===t).map(ev).join('')}</div>`).join('')}</section>`};
 
+const specHTML=()=>`<section class="view"><div class="specban"><h2>Speculation</h2>
+<p>These are hypotheses built from open datasets. They look for places where the data may disagree with the common story. They are not part of the balanced brief, they take a side on purpose, and they are not investment advice. Each idea shows its data, its method, what would prove it wrong, and a confidence rating.</p></div>
+<div class="events">${SPEC.map(x=>`<article class="spec">
+<h3>${x.t}</h3>
+<div class="meta"><span>${x.sector}</span><span class="tag ${/^Medium/.test(x.conf)?'ok':/Not run/.test(x.conf)?'':'warn'}">Confidence: ${x.conf}</span>${x.tickers.map(t=>`<span class="tag" data-sym="${esc(t)}" data-f="chip">${esc(t)}<span class="q"></span></span>`).join('')}</div>
+<div class="blk"><h4>Method</h4><p class="m">${x.method}</p></div>
+<div class="blk fact"><h4>What the data shows</h4>${list(x.numbers)}</div>
+<div class="blk"><h4>Possible edge</h4><p class="m">${x.edge}</p></div>
+<div class="blk"><h4>What would prove it wrong</h4><p class="m">${x.wrong}</p></div>
+<div class="px"><b>Next check:</b> ${x.next}</div>
+<div class="src"><b>Data</b><ul>${x.data.map(k=>{const s=S[k];return `<li><span class="kind">${s[2]}</span> · <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a> (${s[3]})</li>`}).join('')}</ul></div>
+</article>`).join('')}</div></section>`;
 const coverHTML=()=>`<section class="view"><h2>Coverage</h2>
 <p class="take">Every ticker below was checked against the SEC’s ticker-to-company file. Sub-industries follow the GICS structure but are my own labels, because official GICS membership lists are licensed by S&P and MSCI.</p>
 ${[['health','Healthcare (largest companies plus names in this week’s news)'],['multi','Residential REITs']].map(([k,l])=>`<h4 class="grp">${l}</h4><div class="scroll"><table class="stack"><thead><tr><th>Ticker</th><th>SEC name</th><th>Sub-industry</th><th>Price</th><th>Day</th><th>vs sector</th></tr></thead><tbody>${COVER[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]} <span class="note">CIK ${r[2]}</span></td><td>${r[3]}</td><td class="num" data-sym="${r[0]}" data-f="price" data-k="${k}"></td><td class="num" data-sym="${r[0]}" data-f="day" data-k="${k}"></td><td class="num" data-sym="${r[0]}" data-f="rel" data-k="${k}"></td></tr>`).join('')}</tbody></table></div>`).join('')}
@@ -234,10 +247,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)closeStream
 
 function render(){
 const on=SECTORS.filter(s=>picked.includes(s.id));
-const tabs=[{id:'all',name:'All'},...on.map(s=>({id:s.id,name:s.name})),{id:'coverage',name:'Coverage and calendar'},{id:'method',name:'Method and gaps'}];
+const tabs=[{id:'all',name:'All'},...on.map(s=>({id:s.id,name:s.name})),{id:'spec',name:'Speculation'},{id:'coverage',name:'Coverage and calendar'},{id:'method',name:'Method and gaps'}];
 $('tabs').innerHTML=tabs.map(s=>`<button data-v="${s.id}" aria-pressed="${view===s.id}">${s.name}</button>`).join('')+'<button class="gear" id="edit">Edit sectors</button>';
 let h;
-if(view==='coverage')h=coverHTML();
+if(view==='spec')h=specHTML();
+else if(view==='coverage')h=coverHTML();
 else if(view==='method')h=methodHTML();
 else{const show=view==='all'?on:on.filter(s=>s.id===view);h=show.map(sectorHTML).join('')||'<p>No sectors picked. Use Edit sectors.</p>'}
 $('views').innerHTML=h;
@@ -252,7 +266,7 @@ const b=e.target.closest('button');if(!b)return;
 if(b.id==='edit'){openDlg();return}
 setView(b.dataset.v);
 });
-const VALID=[...SIDS,'coverage','method'];
+const VALID=[...SIDS,'spec','coverage','method'];
 const fromHash=()=>{const h=location.hash.slice(1);if(VALID.includes(h)){view=h;render()}};
 window.addEventListener('hashchange',fromHash);fromHash();
 
