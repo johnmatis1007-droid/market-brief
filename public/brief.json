@@ -1020,5 +1020,144 @@
     "CNC"
    ]
   }
+ ],
+ "TRADES_ASOF": "Ideas published Dec 12, 2026. Reference prices are Friday Dec 11 closes from Finnhub.",
+ "TRADES": [
+  {
+   "id": "t1",
+   "t": "Long coastal apartments, short Sun Belt apartments",
+   "spec": 0,
+   "legs": [
+    {
+     "sym": "ESS",
+     "side": "long",
+     "ref": 268.45
+    },
+    {
+     "sym": "MAA",
+     "side": "short",
+     "ref": 115.14
+    }
+   ],
+   "structure": "Equal dollar amounts: buy Essex (ESS), sell short Mid-America (MAA).",
+   "thesis": "If apartment starts keep rising, most of the new supply lands in the South, where MAA owns most of its buildings. Coastal markets are already growing rents fastest (San Francisco +15%, San Jose +9.5%) with little new building. The pair profits if the coastal-Sun Belt gap keeps widening.",
+   "horizon": "6 to 12 months",
+   "dataStop": "November and December 5+ unit starts fall back below about 380K, which would undo the supply rebound.",
+   "priceStop": -8,
+   "risks": [
+    "Both are REITs, so rate moves mostly cancel, but not fully",
+    "Shorting costs money (borrow fees and paying MAA’s dividend)",
+    "Tech layoffs could hit Bay Area demand"
+   ],
+   "conf": "Low to medium"
+  },
+  {
+   "id": "t2",
+   "t": "Long single-family rentals while owning stays expensive",
+   "spec": 1,
+   "legs": [
+    {
+     "sym": "INVH",
+     "side": "long",
+     "ref": 27.24
+    }
+   ],
+   "structure": "Buy Invitation Homes (INVH).",
+   "thesis": "Single-family rental tenants are the people closest to buying a home. With owning at about 1.57x the cost of renting and widening, they stay put longer, which supports occupancy, renewals and rent increases.",
+   "horizon": "6 to 12 months",
+   "dataStop": "The 30-year mortgage rate drops below 6.5%, which would close much of the gap.",
+   "priceStop": -10,
+   "risks": [
+    "The same rates that keep renters in place also raise INVH’s borrowing costs",
+    "State and local rent rules aimed at large landlords",
+    "Home price declines could make buying attractive again"
+   ],
+   "conf": "Medium"
+  },
+  {
+   "id": "t3",
+   "t": "Long residential REITs on cooling rent inflation",
+   "spec": 2,
+   "legs": [
+    {
+     "sym": "REZ",
+     "side": "long",
+     "ref": 95.03
+    }
+   ],
+   "structure": "Buy the iShares Residential and Multisector Real Estate ETF (REZ).",
+   "thesis": "CPI rent should drift down toward new-lease rents (about 1.7%). That cools core inflation and makes the two extra Fed hikes in the projections less likely. REITs are among the most rate-sensitive stocks, so fewer hikes would help them.",
+   "horizon": "3 to 6 months",
+   "dataStop": "CPI rent rises 0.4% or more in a month, or the 10-year Treasury yield goes above 5.25%.",
+   "priceStop": -7,
+   "risks": [
+    "Inflation outside housing could keep the Fed hiking anyway",
+    "Refinancing pressure on leveraged apartment owners (see the CRED iQ analysis in the brief)"
+   ],
+   "conf": "Low to medium"
+  },
+  {
+   "id": "t4",
+   "t": "Small overweight of healthcare against the S&P 500",
+   "spec": 3,
+   "legs": [
+    {
+     "sym": "XLV",
+     "side": "long",
+     "ref": 179.46
+    },
+    {
+     "sym": "SPY",
+     "side": "short",
+     "ref": 705.29
+    }
+   ],
+   "structure": "Equal dollars: buy XLV, sell SPY (or simply hold more XLV than usual).",
+   "thesis": "After adjusting for expected 2027 earnings growth, healthcare (0.91) looks cheaper than the market (1.04), even at a record P/E.",
+   "horizon": "Until Q4 earnings, late January to February 2027",
+   "dataStop": "2027 healthcare earnings growth estimates fall below about 16%, the market’s rate.",
+   "priceStop": -6,
+   "risks": [
+    "The sector already rose about 20% since June, so a tech rebound could pull money back out",
+    "The growth forecast rests on a low base this year and a few big names",
+    "CMS Medicare Advantage rules could hit insurers inside XLV"
+   ],
+   "conf": "Low"
+  },
+  {
+   "id": "t5",
+   "t": "No trade yet: FDA decision dates",
+   "spec": 4,
+   "legs": [],
+   "structure": "Watch only.",
+   "thesis": "Single FDA decisions are close to coin flips for the stock price, and we don’t yet have our own odds. The scorecard needs a few months of results before it can suggest trades.",
+   "horizon": "Revisit in March 2027",
+   "dataStop": "",
+   "priceStop": null,
+   "risks": [],
+   "conf": "Not enough data"
+  },
+  {
+   "id": "t6",
+   "t": "No trade yet: insurers after the Medicare selloff",
+   "spec": 5,
+   "legs": [
+    {
+     "sym": "UNH",
+     "side": "watch",
+     "ref": 341.69
+    }
+   ],
+   "structure": "Watch UNH; decide after reading the insider filings.",
+   "thesis": "If insiders made open-market purchases after the drop, a long position in UNH could make sense. That analysis hasn’t been run yet.",
+   "horizon": "Next edition",
+   "dataStop": "",
+   "priceStop": null,
+   "risks": [
+    "The audit rule could become final with little change",
+    "A court ruling on extrapolated audits is pending"
+   ],
+   "conf": "Not run yet"
+  }
  ]
 }
