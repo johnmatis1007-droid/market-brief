@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market brief</title>
+<meta name="claude:search" content="A market intelligence app that organizes the week's healthcare and multifamily housing news by event type, such as policy rules, clinical data, filings and housing data. Each event keeps verified facts, company claims and analyst opinion apart, cites the primary source, and flags single-source items. Includes verified ticker coverage lists, an upcoming events calendar, a method and gaps page, and a question box. Similar to a Bloomberg-style research brief or news dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--band:light-dark(#4fb3e8,#123a5c);--bandink:light-dark(#10223a,#e8eef6);--acc:#ff7a1a;--card:light-dark(#f3f8fc,#112236);--line:light-dark(#d6e4ef,#1f3550);--mute:light-dark(#4a5d75,#9fb2c8);--bull:light-dark(#0d6e4f,#5fd3a6);--bear:light-dark(#b33a1a,#ff9a6b);--fact:light-dark(#10223a,#e8eef6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink);padding:28px 0 22px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700;max-width:24ch}
+.asof{font-size:14px;margin:10px 0 0;opacity:.85}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.fig{background:light-dark(#ffffff,#0b1726);color:var(--ink);border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:600 26px/1.1 Outfit,sans-serif}
+.fig span{font-size:13px;color:var(--mute)}
+.fig i{font-style:normal;font-size:12px;color:var(--mute);display:block;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px}
+nav button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav .gear{margin-inline-start:auto}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:24px 0 48px}
+section.view{margin-bottom:40px}
+h2{font-size:clamp(26px,3.5vw,34px);font-weight:600;margin-bottom:6px}
+.take{font-size:17px;max-width:72ch;margin:8px 0 16px}
+.take strong{color:var(--acc)}
+.grp{margin:26px 0 10px;font:600 15px Outfit,sans-serif;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:16px}
+article{background:var(--card);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.tag.warn{border-color:var(--acc);color:var(--acc)}
+.tag.ok{border-color:var(--bull);color:var(--bull)}
+.blk{margin-top:12px}
+.blk h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.blk ul{margin:0;padding-inline-start:18px;font-size:15px}
+.blk.fact h4{color:var(--fact)}
+.blk.co h4{color:var(--mute)}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.side{border-radius:10px;padding:10px 12px;background:var(--bg)}
+.side b{font:600 14px Outfit,sans-serif;display:block;margin-bottom:2px}
+.side.bull b{color:var(--bull)}.side.bear b{color:var(--bear)}
+.side ul{margin:0;padding-inline-start:18px;font-size:15px}
+.px{margin-top:12px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.px b{color:var(--acc)}
+.src{margin-top:12px;font-size:13px;color:var(--mute)}
+.src li{margin:2px 0}
+.src a{color:var(--ink)}
+.kind{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px Outfit,sans-serif;color:var(--mute)}
+.scroll{overflow-x:auto}
+.cal{display:grid;gap:8px}
+.cal div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 14px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.cal b{font:600 15px Outfit,sans-serif;color:var(--acc)}
+.prose{max-width:75ch}
+.prose li{margin:4px 0}
+.ask{background:var(--band);color:var(--bandink);border-radius:16px;padding:20px;margin-top:8px}
+.ask h2{font-size:26px}
+.ask form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ask input{flex:1 1 260px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:light-dark(#fff,#0b1726);color:var(--ink)}
+.ask .btn{background:var(--acc);border-color:var(--acc);color:#10223a;font-weight:600}
+#ans{white-space:pre-wrap;margin:12px 0 0;max-width:75ch}
+dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}
+.opt input{width:20px;height:20px}
+.opt.off{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mute)}
+.live{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px}
+.lstat{font-weight:600}.lstat.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#16c784;margin-inline-end:6px}
+#bench{display:flex;flex-wrap:wrap;gap:6px}
+#bench span{background:light-dark(#ffffff,#0b1726);color:var(--ink);border-radius:8px;padding:3px 10px}
+.q{font-variant-numeric:tabular-nums;margin-inline-start:4px}.up{color:var(--bull)}.dn{color:var(--bear)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Market brief</h1>
+<p class="asof">Loading the brief…</p>
+<div class="figs" id="figs"></div>
+<div class="live"><span id="lstat" class="lstat">Connecting to prices…</span><span id="bench"></span></div>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap">
+<div id="views"></div>
+<section class="ask" id="askbox" hidden>
+<h2>Ask about this brief</h2>
+<p class="note" style="color:inherit;opacity:.85">Answers use only what is on this page, keep facts and opinion apart, and name sources.</p>
+<form id="askf"><input id="q" placeholder="e.g. How exposed are apartment REITs to the rate hike?" aria-label="Your question"><button class="btn" type="submit">Ask</button></form>
+<p id="ans"></p>
+</section>
+</div></main>
+<footer><div class="wrap">
+<p>Nothing here is investment advice. Source labels: <b>Primary</b> is an official dataset, regulator or SEC filing. <b>Company</b> is the company's own release. <b>Press</b> is a news outlet or analyst. Live prices come from Finnhub through this app’s own relay. Past price reactions are shown only where a source reported them.</p>
+</div></footer>
+
+<dialog id="dlg">
+<h2 style="font-size:24px">Your sectors</h2>
+<p class="note">Pick the sectors you follow. Saved in this browser.</p>
+<div id="opts" style="margin:12px 0"></div>
+<button class="btn" id="done">Done</button>
+</dialog>
+
+<script>
+{
+let FIGS,S,SECTORS,COVER,UNVER,CAL,PROV;
+const $=id=>document.getElementById(id);
+async function boot(){
+let d;
+try{const r=await fetch('/brief.json',{cache:'no-cache'});d=await r.json()}catch(e){$('views').textContent='Could not load the brief. Try reloading.';return}
+({FIGS,S,SECTORS,COVER,UNVER,CAL,PROV}=d);
+document.querySelector('h1').textContent=d.headline;
+document.querySelector('.asof').textContent=d.edition+'. Built from filings and official data first, news second.';
+document.title='Market brief';
+main();
+}
+function main(){
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>ESC[c]);
+const KEY='mb.sectors.v1';
+let picked;
+try{picked=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const SIDS=SECTORS.map(s=>s.id);
+if(!Array.isArray(picked)||!picked.length)picked=SIDS.slice();
+picked=picked.filter(p=>SIDS.includes(p));if(!picked.length)picked=SIDS.slice();
+let view='all';
+
+$('figs').innerHTML=FIGS.map(f=>`<div class="fig"><b>${f.v}</b><span>${f.k}</span><i>${f.n}</i></div>`).join('');
+
+const CONF={ok:['Verified','ok'],mixed:['Partly verified',''],warn:['Single source on key figures','warn']};
+const list=a=>a.length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+const ev=e=>`<article>
+<h3>${e.t}</h3>
+<div class="meta"><span>${e.d}</span><span class="tag ${CONF[e.conf][1]}">${CONF[e.conf][0]}</span>${e.tickers.map(t=>`<span class="tag" data-sym="${esc(t)}" data-f="chip">${esc(t)}<span class="q"></span></span>`).join('')}</div>
+<div class="blk fact"><h4>Verified facts</h4>${list(e.facts)}</div>
+${e.co.length?`<div class="blk co"><h4>What the companies say</h4>${list(e.co)}</div>`:''}
+<div class="blk"><h4>What analysts and outlets argue</h4><div class="sides"><div class="side bull"><b>Bull reading</b>${list(e.bull)}</div><div class="side bear"><b>Bear reading</b>${list(e.bear)}</div></div></div>
+<div class="px"><b>Price reaction:</b> ${e.px}</div>
+<div class="src"><b>Sources</b><ul>${e.src.map(k=>{const s=S[k];return `<li><span class="kind">${s[2]}</span> · <a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a> (${s[3]})</li>`}).join('')}</ul><p class="note">Check: ${e.check}</p></div>
+</article>`;
+
+const sectorHTML=s=>{
+const types=[...new Set(s.events.map(e=>e.type))];
+return `<section class="view" id="${s.id}"><h2>${s.name}</h2><p class="take">${s.take}</p>
+${types.map(t=>`<h4 class="grp">${t}</h4><div class="events">${s.events.filter(e=>e.type===t).map(ev).join('')}</div>`).join('')}</section>`};
+
+const coverHTML=()=>`<section class="view"><h2>Coverage</h2>
+<p class="take">Every ticker below was checked against the SEC’s ticker-to-company file. Sub-industries follow the GICS structure but are my own labels, because official GICS membership lists are licensed by S&P and MSCI.</p>
+${[['health','Healthcare (largest companies plus names in this week’s news)'],['multi','Residential REITs']].map(([k,l])=>`<h4 class="grp">${l}</h4><div class="scroll"><table class="stack"><thead><tr><th>Ticker</th><th>SEC name</th><th>Sub-industry</th><th>Price</th><th>Day</th><th>vs sector</th></tr></thead><tbody>${COVER[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]} <span class="note">CIK ${r[2]}</span></td><td>${r[3]}</td><td class="num" data-sym="${r[0]}" data-f="price" data-k="${k}"></td><td class="num" data-sym="${r[0]}" data-f="day" data-k="${k}"></td><td class="num" data-sym="${r[0]}" data-f="rel" data-k="${k}"></td></tr>`).join('')}</tbody></table></div>`).join('')}
+<p class="note">${UNVER} Source: <a href="${S.sectk[1]}" target="_blank" rel="noopener">SEC company tickers file</a>.</p>
+<h4 class="grp">Coming up</h4><div class="cal">${CAL.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div></section>`;
+
+const methodHTML=()=>`<section class="view prose"><h2>Method, live prices and gaps</h2>
+<h4 class="grp">How each event is built</h4>
+<ul><li>Start from primary sources: SEC filings, BLS, Census, FRED, and regulator documents. Use news outlets for context and opinion only.</li><li>Keep three layers apart: verified facts, what the companies say, and what analysts argue, with bull and bear side by side.</li><li>Tag each event Verified, Partly verified, or Single source, and say in one line what was checked.</li></ul>
+<h4 class="grp">Live prices</h4>
+<p>Prices come from <b>Finnhub’s free plan</b> through this app’s own relay on Vercel, so the key never reaches the browser. During market hours the page streams trades; otherwise it shows the latest quotes, refreshed every minute. “vs sector” is a stock’s day change minus its sector fund’s (XLV for healthcare, REZ for residential REITs). Finnhub’s self-serve plans are for personal use, so sharing live prices with friends may need a different plan. Nothing has been purchased.</p>
+<h4 class="grp">Other providers considered</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Cheapest real-time option</th><th>Streaming</th><th>Notes</th></tr></thead><tbody>${PROV.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="note">Prices as listed by <a href="${S.mp[1]}" target="_blank" rel="noopener">MarketParquet</a>, checked Nov 8, 2026. Confirm on each provider’s site before buying.</p>
+<h4 class="grp">Accuracy check for this edition</h4>
+<ul><li>Traced to primary data: CPI and rent (BLS), construction (Census), Treasury yields (FRED), Vivmark financials (SEC 10-Q), every listed ticker (SEC).</li><li>Confirmed by independent outlets: the healthcare rotation (Reuters plus a second outlet) and Lilly’s survival data (two trade outlets).</li><li>Wire headline check: I found one Reuters healthcare story this week and no major multifamily wire story missing from this brief. Bloomberg could not be read.</li></ul>
+<h4 class="grp">Known gaps</h4>
+<ul><li>Live day moves vs sector are shown, but past event-day reactions need historical prices, which Finnhub’s free plan does not include for US stocks.</li><li>CMS, FDA and the Fed statement were read through summaries, not the original documents.</li><li>The outcome of Vanda’s Dec 12 FDA decision is not yet published.</li><li>Smaller tickers are unverified because the SEC file copy I could read was cut off.</li><li>The index levels for the week rest on one independent newsletter.</li><li>Official GICS lists are licensed, so sector membership is approximate.</li></ul></section>`;
+
+
+const Q={};let MKT=null,ASOF=0,LAST=0,live=false,es=null,fails=0,pollT=null;
+const SECT={health:'XLV',multi:'REZ'};
+const pct=s=>{const q=Q[s];return q&&q.price!=null&&q.prevClose?(q.price/q.prevClose-1)*100:null};
+const sgn=x=>(x>=0?'+':'')+x.toFixed(2)+'%';
+function paint(){
+for(const el of document.querySelectorAll('[data-sym]')){
+const s=el.dataset.sym,q=Q[s],p=pct(s),f=el.dataset.f;
+if(f==='chip'){const sp=el.querySelector('.q');if(!sp)continue;sp.textContent=p==null?'':sgn(p);sp.className='q '+(p==null?'':p>=0?'up':'dn')}
+else if(f==='price')el.textContent=q&&q.price!=null?q.price.toFixed(2):'–';
+else if(f==='day'){el.textContent=p==null?'–':sgn(p);el.className='num '+(p==null?'':p>=0?'up':'dn')}
+else if(f==='rel'){const b=pct(SECT[el.dataset.k]);const r=p==null||b==null?null:p-b;el.textContent=r==null?'–':(r>=0?'+':'')+r.toFixed(2)+' pts';el.className='num '+(r==null?'':r>=0?'up':'dn')}
+}
+$('bench').innerHTML=['SPY','QQQ','XLV','REZ'].map(s=>{const p=pct(s),q=Q[s];return `<span>${s} ${q&&q.price!=null?q.price.toFixed(2):'–'} <b class="${p==null?'':p>=0?'up':'dn'}">${p==null?'':sgn(p)}</b></span>`}).join('');
+}
+const tm=t=>new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+function status(msg){
+const el=$('lstat');
+if(msg){el.textContent=msg;el.className='lstat';return}
+if(live&&Date.now()-LAST<120000){el.textContent='Live prices';el.className='lstat on';return}
+el.className='lstat';
+el.textContent=(MKT&&MKT.isOpen?'Market open':'Market closed')+(ASOF?' · quotes as of '+tm(ASOF):'');
+}
+async function loadQuotes(){
+try{
+const r=await fetch('/api/quotes');const d=await r.json();
+if(!r.ok){status(d&&d.error==='missing_key'?'Prices off: the Finnhub key is not set yet':'Prices unavailable right now');return false}
+MKT=d.market;ASOF=d.asOf;
+for(const [s,q] of Object.entries(d.quotes||{}))if(q&&q.price!=null&&!(live&&Q[s]&&Q[s].time>q.time))Q[s]=Object.assign(Q[s]||{},q);
+paint();status();return true;
+}catch(e){status('Prices unavailable (relay not reachable)');return false}
+}
+function openStream(){
+if(es||!window.EventSource||document.hidden||fails>=3)return;
+if(MKT&&!MKT.isOpen&&!MKT.session)return;
+es=new EventSource('/api/stream');
+es.addEventListener('trades',e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}
+for(const [s,t] of Object.entries(d)){Q[s]=Q[s]||{};Q[s].price=t.price;Q[s].time=t.time}
+live=true;LAST=Date.now();fails=0;paint();status()});
+es.addEventListener('status',e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}
+if(d.state==='error'){fails++;if(fails>=3)closeStream()}});
+es.onerror=()=>{if(es&&es.readyState===2){closeStream();fails++}};
+}
+function closeStream(){if(es){es.close();es=null}live=false;status()}
+async function startPrices(){
+const ok=await loadQuotes();
+if(ok)openStream();
+clearInterval(pollT);pollT=setInterval(async()=>{await loadQuotes();if(!es)openStream()},live?120000:60000);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)closeStream();else startPrices()});
+
+function render(){
+const on=SECTORS.filter(s=>picked.includes(s.id));
+const tabs=[{id:'all',name:'All'},...on.map(s=>({id:s.id,name:s.name})),{id:'coverage',name:'Coverage and calendar'},{id:'method',name:'Method and gaps'}];
+$('tabs').innerHTML=tabs.map(s=>`<button data-v="${s.id}" aria-pressed="${view===s.id}">${s.name}</button>`).join('')+'<button class="gear" id="edit">Edit sectors</button>';
+let h;
+if(view==='coverage')h=coverHTML();
+else if(view==='method')h=methodHTML();
+else{const show=view==='all'?on:on.filter(s=>s.id===view);h=show.map(sectorHTML).join('')||'<p>No sectors picked. Use Edit sectors.</p>'}
+$('views').innerHTML=h;
+paint();
+}
+render();
+startPrices();
+
+const setView=v=>{view=v;render();try{history.replaceState(null,'',v==='all'?location.pathname:'#'+v)}catch(e){}};
+$('tabs').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.id==='edit'){openDlg();return}
+setView(b.dataset.v);
+});
+const VALID=[...SIDS,'coverage','method'];
+const fromHash=()=>{const h=location.hash.slice(1);if(VALID.includes(h)){view=h;render()}};
+window.addEventListener('hashchange',fromHash);fromHash();
+
+const CATALOG=[...SECTORS.map(s=>({id:s.id,name:s.name,ready:true})),{name:'Technology'},{name:'Financials'},{name:'Energy'},{name:'Industrials'},{name:'Consumer'},{name:'Other real estate'}];
+function openDlg(){
+$('opts').innerHTML=CATALOG.map(c=>c.ready?`<label class="opt"><input type="checkbox" value="${c.id}" ${picked.includes(c.id)?'checked':''}>${c.name}</label>`:`<label class="opt off"><input type="checkbox" disabled>${c.name} (coming later)</label>`).join('');
+try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
+}
+$('done').addEventListener('click',()=>{
+picked=[...$('opts').querySelectorAll('input:checked')].map(i=>i.value);
+try{localStorage.setItem(KEY,JSON.stringify(picked))}catch(e){}
+if(SIDS.includes(view)&&!picked.includes(view))view='all';
+try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}
+render();
+});
+
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+const brief=()=>SECTORS.filter(s=>picked.includes(s.id)).map(s=>`## ${s.name}\n${plain(s.take)}\n`+s.events.map(e=>`### [${e.type}] ${e.t} (${e.d}; ${CONF[e.conf][0]})\nFacts: ${e.facts.join('; ')}\nCompany claims: ${e.co.join('; ')||'none'}\nBull: ${e.bull.join('; ')}\nBear: ${e.bear.join('; ')}\nPrice: ${e.px}\nSources: ${e.src.map(k=>S[k][0]+' ['+S[k][2]+'], '+S[k][3]).join('; ')}`).join('\n')).join('\n\n');
+
+if(window.claude&&claude.use){claude.use('sample').then(sample=>{
+if(!sample)return;
+$('askbox').hidden=false;
+let ctl;
+$('askf').addEventListener('submit',async e=>{
+e.preventDefault();
+const q=$('q').value.trim();if(!q)return;
+if(ctl)ctl.abort();ctl=new AbortController();
+$('ans').textContent='Thinking...';
+const prompt=`You answer questions about a market intelligence brief for a reader who wants a clear, unbiased view.
+Rules: use only the brief below; if it does not cover the question, say so. Keep verified facts, company claims and analyst opinion clearly apart. Give both bull and bear readings where relevant. Name the source and say whether it is primary, company or press. Mention when something is single-source. No buy or sell advice. Plain text, under 180 words.
+
+BRIEF
+${brief()}
+
+QUESTION
+${q}`;
+try{
+await sample(prompt,{signal:ctl.signal,modelTier:'quick',onText:({text})=>{$('ans').textContent=text}});
+}catch(err){
+if(err&&err.name==='AbortError')return;
+if(err&&err.code==='not_granted'){$('askbox').hidden=true;return}
+$('ans').textContent=err&&err.code==='rate_limited'?'Too many questions just now. Try again in a minute.':'Could not get an answer. Try again.';
+}
+});
+}).catch(()=>{})}
+}
+boot();
+}
+</script>
+</body>
+</html>

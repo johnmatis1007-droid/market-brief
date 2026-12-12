@@ -1,0 +1,866 @@
+{
+ "FIGS": [
+  {
+   "v": "4.00–4.25%",
+   "k": "Fed funds target",
+   "n": "Raised 0.25 pt on Dec 9"
+  },
+  {
+   "v": "4.93%",
+   "k": "10-year Treasury, Dec 10",
+   "n": "FRED DGS10 · Primary"
+  },
+  {
+   "v": "7.23%",
+   "k": "30-year mortgage, Dec 10",
+   "n": "Freddie Mac PMMS"
+  },
+  {
+   "v": "+3.0%",
+   "k": "CPI rent, Nov y/y",
+   "n": "BLS · Primary"
+  }
+ ],
+ "S": {
+  "fred": [
+   "FRED: 10-year Treasury (DGS10)",
+   "https://fred.stlouisfed.org/series/DGS10",
+   "Primary",
+   "Dec 10, 2026"
+  ],
+  "bls": [
+   "BLS: Consumer Price Index, November 2026",
+   "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "Primary",
+   "Dec 10, 2026"
+  ],
+  "census": [
+   "Census: New Residential Construction, October 2026",
+   "https://www.census.gov/construction/nrc/current/index.html",
+   "Primary",
+   "Nov 18, 2026"
+  ],
+  "vmrk10q": [
+   "SEC: Vivmark Residential 10-Q, Q3 2026",
+   "https://www.sec.gov/Archives/edgar/data/0000906107/000119312526453735/vmrk-20260930.htm",
+   "Primary",
+   "Nov 2026"
+  ],
+  "sectk": [
+   "SEC: company tickers file",
+   "https://www.sec.gov/files/company_tickers.json",
+   "Primary",
+   "Dec 11, 2026"
+  ],
+  "kip": [
+   "Kiplinger live blog on the Fed meeting",
+   "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+   "Press",
+   "Dec 9, 2026"
+  ],
+  "sub": [
+   "US Stock Weekly Analysis (independent newsletter)",
+   "https://agentmarts.substack.com/p/us-stock-weekly-analysis-dec-12-2026",
+   "Press",
+   "Dec 12, 2026"
+  ],
+  "hk": [
+   "Holland & Knight summary of the CMS proposed rule",
+   "https://www.hklaw.com/en/insights/publications/2026/11/cms-proposes-sweeping-medicare-advantage",
+   "Press",
+   "Nov 24, 2026"
+  ],
+  "beins": [
+   "Beinsure on the audit proposal and insurer stocks",
+   "https://beinsure.com/news/health-insurance-stocks-fall-as-medicare-advantage-audit-proposal-hits-sector/",
+   "Press",
+   "Nov 23, 2026"
+  ],
+  "onc": [
+   "OncLive: final EMBER-3 analysis",
+   "https://www.onclive.com/view/final-ember-3-analysis-shows-numerical-os-gain-with-imlunestrant-in-esr1-mutated-breast-cancer",
+   "Press",
+   "Dec 11, 2026"
+  ],
+  "ptimes": [
+   "Pharmacy Times on the same data",
+   "https://www.pharmacytimes.com/view/imlunestrant-shows-11-2-month-overall-survival-difference-in-esr1-mutated-advanced-breast-cancer",
+   "Press",
+   "Dec 2026"
+  ],
+  "lillypr": [
+   "Lilly release previewing the data",
+   "https://investor.lilly.com/node/55376",
+   "Company",
+   "Nov 23, 2026"
+  ],
+  "lsd": [
+   "Life Science Daily FDA decision calendar",
+   "https://lifesciencedaily.news/fda-drug-approval-decisions/",
+   "Press",
+   "updated Nov 28, 2026"
+  ],
+  "yahoo": [
+   "Stocktwits via Yahoo Finance on biotech catalysts",
+   "https://finance.yahoo.com/healthcare/articles/biotech-stocks-open-december-strong-024643499.html",
+   "Press",
+   "Dec 6, 2026"
+  ],
+  "reut": [
+   "Reuters via MarketScreener: healthcare as an antidote to tech",
+   "https://www.marketscreener.com/news/healthcare-stocks-prove-an-antidote-to-tech-tremors-ce7851d2d081f622",
+   "Press",
+   "Dec 7, 2026"
+  ],
+  "pol": [
+   "Political.org on the same rotation",
+   "https://political.org/2026/12/06/healthcare-stocks-hit-record-highs-as-investors-rotate-out-of-ai-linked-tech-shares/",
+   "Press",
+   "Dec 6, 2026"
+  ],
+  "rp": [
+   "CRE Daily citing RealPage, November rents",
+   "https://www.credaily.com/briefs/apartment-rents-hold-1-7-annual-gain-in-november/",
+   "Press",
+   "Dec 4, 2026"
+  ],
+  "apts": [
+   "CRE Daily citing Apartments.com, November rents",
+   "https://www.credaily.com/briefs/u-s-apartment-rents-dip-0-07-in-november/",
+   "Press",
+   "Dec 3, 2026"
+  ],
+  "bis": [
+   "Bisnow on the 2027 rent outlook",
+   "https://www.bisnow.com/news/national/multifamily/rent-growth-apartment-2027",
+   "Press",
+   "Dec 3, 2026"
+  ],
+  "maa": [
+   "MAA dividend release",
+   "https://finviz.com/news/431442/maa-announces-increase-to-quarterly-common-dividend",
+   "Company",
+   "Dec 8, 2026"
+  ],
+  "cpt": [
+   "Camden dividend release",
+   "https://finviz.com/news/429405/camden-property-trust-announces-fourth-quarter-2026-dividend",
+   "Company",
+   "Dec 2, 2026"
+  ],
+  "bisv": [
+   "Bisnow on the Vivmark merger",
+   "https://www.bisnow.com/news/national/multifamily/vivmark-becoming-largest-us-apartment-reit-reveals-merged-entity-details",
+   "Press",
+   "Aug 17, 2026"
+  ],
+  "mfe": [
+   "Multifamily Executive on Q3 REIT earnings",
+   "https://www.multifamilyexecutive.com/business-finance/multifamily-reits-see-stronger-setup-2027",
+   "Press",
+   "Nov 15, 2026"
+  ],
+  "crediq": [
+   "CRE Daily via Yahoo, citing CRED iQ refinancing test",
+   "https://finance.yahoo.com/real-estate/articles/fed-hike-leaves-40-9b-171320170.html",
+   "Press",
+   "Dec 10, 2026"
+  ],
+  "rw": [
+   "RealtyWire week in housing (Freddie Mac, NAR, Redfin data)",
+   "https://realtywire.com/week-in-housing-december-11-2026/",
+   "Press",
+   "Dec 12, 2026"
+  ],
+  "mp": [
+   "MarketParquet: market data API pricing",
+   "https://marketparquet.com/guides/market-data-api-pricing",
+   "Press",
+   "checked Nov 8, 2026"
+  ]
+ },
+ "SECTORS": [
+  {
+   "id": "health",
+   "name": "Healthcare",
+   "take": "The week’s biggest healthcare events were <strong>regulatory and clinical</strong>. CMS has two Medicare Advantage proposals open that would cut insurer payments, Lilly’s breast cancer drug showed a large survival gain that missed its statistical bar, and the sector stays at a record valuation as money leaves AI stocks.",
+   "events": [
+    {
+     "type": "Policy and regulation",
+     "t": "CMS proposes Medicare Advantage overhaul and a tougher payment audit",
+     "d": "Proposed Nov 20, 2026 · comments due Jan 19, 2027",
+     "conf": "mixed",
+     "facts": [
+      "CMS proposed CY2028 Medicare Advantage and Part D changes: a mandatory \"ADVaNCE\" model in 12 states from 2029, cutting Star Ratings measures from 34 to 15 and removing the reward factor",
+      "CMS estimates $106.96B in Trust Fund savings for 2028–2037",
+      "A separate audit proposal would extrapolate chart-review error rates to whole contracts back to payment year 2018; CMS estimates about $9B recovered per payment year",
+      "A Texas court struck down a 2023 version of the extrapolation approach in Sept 2025; the Fifth Circuit heard the appeal Oct 5, 2026 and has not ruled"
+     ],
+     "co": [
+      "UnitedHealth, Humana and others have not issued statements in the sources read here"
+     ],
+     "bull": [
+      "These are proposals; final rules often soften after comments",
+      "A pending court case could limit the audit approach",
+      "A 2029 start leaves time for plans to adjust bids"
+     ],
+     "bear": [
+      "$9B a year in clawbacks lands mostly on the largest MA insurers",
+      "Fewer Star measures and no reward factor reduce bonus income",
+      "Earnings uncertainty until the rules are final"
+     ],
+     "px": "Reported: UNH fell about 5% on Nov 17 and about 10% later that week; HUM fell 13% (Beinsure). The source’s dates are inconsistent, so treat these as approximate.",
+     "tickers": [
+      "UNH",
+      "HUM",
+      "CVS",
+      "ELV",
+      "CNC",
+      "MOH"
+     ],
+     "src": [
+      "hk",
+      "beins"
+     ],
+     "check": "Rule details come from a law-firm summary, not the CMS text itself. Stock moves rest on one outlet."
+    },
+    {
+     "type": "Clinical and FDA",
+     "t": "Lilly’s Inluriyo shows 11-month survival gain but misses its statistical bar",
+     "d": "Presented Dec 11, 2026",
+     "conf": "ok",
+     "facts": [
+      "Final EMBER-3 analysis in ESR1-mutated advanced breast cancer: median overall survival 34.4 months on Inluriyo vs 23.2 months on standard hormone therapy",
+      "Hazard ratio 0.65; nominal p = .0093, which did not meet the prespecified boundary of p = .0000054",
+      "No survival difference in patients with PI3K-pathway mutations (HR 1.00)"
+     ],
+     "co": [
+      "Lilly framed the data as showing the \"strength\" of its breast cancer portfolio",
+      "Lead investigator: it \"provides an all-oral option\" for this cancer"
+     ],
+     "bull": [
+      "An 11-month numerical gain is large for this setting",
+      "Supports Inluriyo’s existing approval and its use in combinations"
+     ],
+     "bear": [
+      "Not statistically significant at the final analysis, which limits label claims",
+      "Benefit absent in a sizable subgroup",
+      "Combination survival data still immature"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [
+      "LLY"
+     ],
+     "src": [
+      "onc",
+      "ptimes",
+      "lillypr"
+     ],
+     "check": "Confirmed by two independent trade outlets. The full abstract was not read directly."
+    },
+    {
+     "type": "Clinical and FDA",
+     "t": "FDA decision calendar: Vanda today, then Corcept, Gilead’s Arcellx and others",
+     "d": "Dec 12–30, 2026",
+     "conf": "mixed",
+     "facts": [
+      "Dec 12: Vanda’s imsidolimab (Quimilza) for generalized pustular psoriasis; outcome not yet published in sources checked",
+      "Dec 17: Corcept relacorilant (Cushing’s, resubmission). Dec 23: anito-cel from Arcellx, a Gilead subsidiary (myeloma). Dec 22: Mineralys lorundrostat (hypertension)",
+      "Arrowhead reported about 11% weight loss at 24 weeks for ARO-ALK7 plus low-dose tirzepatide vs about 5% on tirzepatide alone"
+     ],
+     "co": [
+      "Arrowhead presented the data on Dec 7"
+     ],
+     "bull": [
+      "Several approvals could land before year end",
+      "Combination obesity drugs could widen the GLP-1 market"
+     ],
+     "bear": [
+      "Arrowhead’s trial was small",
+      "Resubmissions (Corcept) carry prior rejection history"
+     ],
+     "px": "Reported: biotech ETFs IBB and XBI each rose about 4% in early December (Stocktwits via Yahoo).",
+     "tickers": [
+      "GILD",
+      "ARWR",
+      "VNDA"
+     ],
+     "src": [
+      "lsd",
+      "yahoo"
+     ],
+     "check": "Dates come from a press calendar, not FDA. FDA posts decisions only after they happen."
+    },
+    {
+     "type": "Macro data",
+     "t": "Medical prices: services dip, drug prices down on the year",
+     "d": "Released Dec 10, 2026",
+     "conf": "ok",
+     "facts": [
+      "November CPI: medical care services −0.1% m/m, +2.5% y/y",
+      "Medical care commodities (mostly drugs) +0.4% m/m, −2.6% y/y",
+      "Headline CPI −0.1% m/m, +3.7% y/y; core +0.2% m/m, +2.9% y/y"
+     ],
+     "co": [],
+     "bull": [
+      "Falling drug prices to consumers ease political pressure on pricing"
+     ],
+     "bear": [
+      "Lower price growth can mean slower revenue growth for drugmakers"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [],
+     "src": [
+      "bls"
+     ],
+     "check": "Read directly from the BLS release."
+    },
+    {
+     "type": "Market and analyst views",
+     "t": "Healthcare at record highs as investors rotate out of AI stocks",
+     "d": "Dec 6–7, 2026",
+     "conf": "ok",
+     "facts": [
+      "S&P 500 and STOXX healthcare indexes each up about 20% since chip stocks peaked in June, while chips fell about 30% (Reuters)",
+      "2027 healthcare profit growth forecast at 22%, up from under 3% this year (LSEG)",
+      "Sector at about 20x forward earnings, the highest in over a decade, vs 17.1x for the S&P 500",
+      "US healthcare ETPs had five straight months of inflows, the longest run in over four years (BlackRock)"
+     ],
+     "co": [],
+     "bull": [
+      "HSBC Private Bank: rotation out of crowded tech plus innovation",
+      "AllianceBernstein: healthcare \"can enjoy a premium multiple for an extended period\"",
+      "Fidelity: strong fundamentals and expected dealmaking"
+     ],
+     "bear": [
+      "BofA: further pharma gains probably need a weaker economy",
+      "AllianceBernstein: no longer the bargain it was a year ago",
+      "Fidelity sees better value in biotech and tools than big pharma"
+     ],
+     "px": "Reported: the index is up about 20% since June; sector up nearly 19% in 2026 through November vs 7.3% for the S&P 500.",
+     "tickers": [
+      "XLV"
+     ],
+     "src": [
+      "reut",
+      "pol"
+     ],
+     "check": "Reuters wire story, independently matched by a second outlet."
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "name": "Multifamily housing",
+   "take": "The Fed’s hike and a <strong>7.23% mortgage rate</strong> cut both ways for apartments. Buying a home is harder, which keeps renters in place, but refinancing apartment debt is costlier. New supply keeps falling, and rents are up modestly on the year.",
+   "events": [
+    {
+     "type": "Macro data",
+     "t": "Rent inflation cools to 3.0% while market rents run about 1.7%",
+     "d": "Released Dec 3–10, 2026",
+     "conf": "ok",
+     "facts": [
+      "BLS November CPI: rent of primary residence +0.2% m/m, +3.0% y/y; shelter +3.7% y/y",
+      "RealPage: new-lease asking rents +1.7% y/y, −0.4% m/m, occupancy 94.9%",
+      "Apartments.com: average rent $1,750, −0.07% m/m, +1.6% y/y; 31 of the top 50 markets fell on the month"
+     ],
+     "co": [],
+     "bull": [
+      "Annual market rent growth is the best since 2023 (RealPage)",
+      "Occupancy up from a year ago"
+     ],
+     "bear": [
+      "Market rents fell month to month in both private datasets",
+      "The South is up only 0.4% a year; Houston, Las Vegas and Denver are down"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [],
+     "src": [
+      "bls",
+      "rp",
+      "apts"
+     ],
+     "check": "The CPI figure is primary. The two private datasets agree with each other. CPI rent lags new-lease rents by months, so the gap is expected, not a conflict."
+    },
+    {
+     "type": "Macro data",
+     "t": "Apartment construction: starts and permits well below completions",
+     "d": "Released Nov 18, 2026 · next release Dec 17",
+     "conf": "ok",
+     "facts": [
+      "October starts of 5+ unit buildings: 433,000 annual rate",
+      "5+ unit permits: 475,000; 5+ unit completions: 362,000",
+      "Total starts 1,309,000 (+9.9% m/m); total permits 1,295,000 (−8.7% y/y)"
+     ],
+     "co": [],
+     "bull": [
+      "Less new supply ahead supports pricing power for existing owners"
+     ],
+     "bear": [
+      "Permits for 5+ units outpacing completions hints the supply drop may be bottoming"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [],
+     "src": [
+      "census"
+     ],
+     "check": "Read directly from Census. The month-over-month change for 5+ units was not on the summary page."
+    },
+    {
+     "type": "Financing and rates",
+     "t": "Fed hike leaves a third of maturing apartment loans short at refinance",
+     "d": "Dec 9–10, 2026",
+     "conf": "warn",
+     "facts": [
+      "Fed funds raised to 4.00–4.25% on Dec 9; median projection shows two more hikes in 2027",
+      "10-year Treasury 4.93% on Dec 10 (FRED); 30-year mortgage 7.23% (Freddie Mac)",
+      "November existing-home sales 3.49M annual pace, slowest since July 2010 (NAR)"
+     ],
+     "co": [],
+     "bull": [
+      "High mortgage rates keep would-be buyers renting",
+      "Most maturing apartment loans can still refinance without new equity (CRED iQ)"
+     ],
+     "bear": [
+      "CRED iQ: $40.9B (35%) of $118B of maturing multifamily debt would need new equity; two more hikes raises that to 42%",
+      "2021–22 loans and San Francisco and Austin are most exposed",
+      "Higher yields pressure REIT valuations"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [
+      "VMRK",
+      "MAA",
+      "CPT",
+      "ESS",
+      "UDR"
+     ],
+     "src": [
+      "fred",
+      "kip",
+      "crediq",
+      "rw"
+     ],
+     "check": "Rates are primary or widely reported. The refinancing figures are one firm’s model and are not independently confirmed."
+    },
+    {
+     "type": "Company actions and filings",
+     "t": "REIT dividends hold up; Vivmark’s first 10-Q shows merger charges",
+     "d": "Nov–Dec 2026",
+     "conf": "ok",
+     "facts": [
+      "MAA raised its quarterly dividend to $1.535 ($6.14 a year), its 17th straight yearly increase; next earnings Feb 3, 2027",
+      "Camden declared a $1.06 quarterly dividend, payable Jan 15, 2027",
+      "Vivmark (VMRK, NYSE) 10-Q: Q3 net loss of $747M, reflecting the Aug 17 merger; about $17.0B of debt on the balance sheet (sum of filing lines)"
+     ],
+     "co": [
+      "Vivmark targets $125M of merger savings over 18 months",
+      "UDR, Essex and Camden reported improving Q3 results, with Essex citing 7.3% blended rent growth in Northern California"
+     ],
+     "bull": [
+      "Dividend raises signal confidence in 2027 cash flow",
+      "Scale should lower Vivmark’s costs"
+     ],
+     "bear": [
+      "Merger accounting makes Vivmark’s results hard to compare for several quarters",
+      "Sun Belt recovery slower for MAA and Camden"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [
+      "MAA",
+      "CPT",
+      "VMRK",
+      "UDR",
+      "ESS"
+     ],
+     "src": [
+      "maa",
+      "cpt",
+      "vmrk10q",
+      "bisv",
+      "mfe"
+     ],
+     "check": "Dividends from company releases; Vivmark figures from its SEC filing. Merger-savings and Q3 color are company claims."
+    },
+    {
+     "type": "Market and analyst views",
+     "t": "2027 outlook: thin pipeline vs stubborn discounts",
+     "d": "Dec 3, 2026",
+     "conf": "mixed",
+     "facts": [
+      "Vacancy fell from a 7.3% peak in February to 6.9% (per Bisnow)",
+      "58% of new units leased within three months, a three-year high (NAHB)"
+     ],
+     "co": [],
+     "bull": [
+      "Realtor.com expects small-unit rents up nearly 2% in 2027 on limited supply",
+      "Concessions on stabilized units fell five months in a row (RealPage)"
+     ],
+     "bear": [
+      "Over a third of properties still offer concessions (Apartment List)",
+      "Apartment List shows only +0.5% annual growth, well below RealPage"
+     ],
+     "px": "Not measured at the time of the event (no historical prices yet). Today’s live move shows on the ticker tags.",
+     "tickers": [],
+     "src": [
+      "bis"
+     ],
+     "check": "One outlet citing several data firms. Underlying reports not read directly."
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "name": "Market backdrop",
+   "take": "Stocks took the <strong>Fed’s hike</strong> calmly on Wednesday, then sold off on Thursday after an in-line CPI report.",
+   "events": [
+    {
+     "type": "Policy and regulation",
+     "t": "Fed raises rates a quarter point and signals more in 2027",
+     "d": "Dec 9, 2026",
+     "conf": "mixed",
+     "facts": [
+      "Federal funds target raised to 4.00–4.25%, the second hike of 2026",
+      "Median projection: two more quarter-point hikes in 2027, cuts in 2028–29",
+      "10-year Treasury fell from 5.01% (Dec 8) to 4.92% (Dec 9) (FRED)"
+     ],
+     "co": [],
+     "bull": [
+      "The hike was priced in; the S&P 500 was flat on the day",
+      "Lower long-term yields after the decision"
+     ],
+     "bear": [
+      "Higher-for-longer raises borrowing costs across the economy",
+      "A flatter yield curve can signal slower growth"
+     ],
+     "px": "Reported: S&P 500 +0.01% to 7,258 on Dec 9 (Kiplinger).",
+     "tickers": [
+      "SPY"
+     ],
+     "src": [
+      "kip",
+      "fred"
+     ],
+     "check": "The Fed’s own statement was not read directly. Yields are primary."
+    },
+    {
+     "type": "Macro data",
+     "t": "In-line CPI still triggers the week’s worst day",
+     "d": "Dec 10–11, 2026",
+     "conf": "warn",
+     "facts": [
+      "November CPI −0.1% m/m, +3.7% y/y; core +0.2% m/m, +2.9% y/y (BLS)"
+     ],
+     "co": [],
+     "bull": [
+      "Friday saw every sector close higher",
+      "VIX eased from 26 to 23"
+     ],
+     "bear": [
+      "A roughly 3% weekly drop on in-line data suggests nervous positioning",
+      "Credit spreads widened slightly"
+     ],
+     "px": "Reported: S&P 500 −2.9% Thursday, +0.3% Friday to 7,066, about −3.2% on the week.",
+     "tickers": [
+      "SPY",
+      "QQQ"
+     ],
+     "src": [
+      "bls",
+      "sub"
+     ],
+     "check": "CPI is primary. Index moves rest on one independent newsletter and are not yet confirmed."
+    }
+   ]
+  }
+ ],
+ "COVER": {
+  "health": [
+   [
+    "LLY",
+    "Eli Lilly & Co",
+    59478,
+    "Pharmaceuticals"
+   ],
+   [
+    "JNJ",
+    "Johnson & Johnson",
+    200406,
+    "Pharmaceuticals"
+   ],
+   [
+    "ABBV",
+    "AbbVie Inc.",
+    1551152,
+    "Biotechnology"
+   ],
+   [
+    "MRK",
+    "Merck & Co.",
+    310158,
+    "Pharmaceuticals"
+   ],
+   [
+    "PFE",
+    "Pfizer Inc",
+    78003,
+    "Pharmaceuticals"
+   ],
+   [
+    "BMY",
+    "Bristol Myers Squibb",
+    14272,
+    "Pharmaceuticals"
+   ],
+   [
+    "AMGN",
+    "Amgen Inc",
+    318154,
+    "Biotechnology"
+   ],
+   [
+    "GILD",
+    "Gilead Sciences",
+    882095,
+    "Biotechnology"
+   ],
+   [
+    "VRTX",
+    "Vertex Pharmaceuticals",
+    875320,
+    "Biotechnology"
+   ],
+   [
+    "UNH",
+    "UnitedHealth Group",
+    731766,
+    "Managed health care"
+   ],
+   [
+    "ELV",
+    "Elevance Health",
+    1156039,
+    "Managed health care"
+   ],
+   [
+    "CI",
+    "Cigna Group",
+    1739940,
+    "Health care services"
+   ],
+   [
+    "CVS",
+    "CVS Health",
+    64803,
+    "Health care services"
+   ],
+   [
+    "HUM",
+    "Humana",
+    49071,
+    "Managed health care"
+   ],
+   [
+    "CNC",
+    "Centene",
+    1071739,
+    "Managed health care"
+   ],
+   [
+    "MOH",
+    "Molina Healthcare",
+    1179929,
+    "Managed health care"
+   ],
+   [
+    "HCA",
+    "HCA Healthcare",
+    860730,
+    "Health care facilities"
+   ],
+   [
+    "TMO",
+    "Thermo Fisher Scientific",
+    97745,
+    "Life sciences tools"
+   ],
+   [
+    "DHR",
+    "Danaher",
+    313616,
+    "Life sciences tools"
+   ],
+   [
+    "ABT",
+    "Abbott Laboratories",
+    1800,
+    "Health care equipment"
+   ],
+   [
+    "ISRG",
+    "Intuitive Surgical",
+    1035267,
+    "Health care equipment"
+   ],
+   [
+    "BSX",
+    "Boston Scientific",
+    885725,
+    "Health care equipment"
+   ],
+   [
+    "SYK",
+    "Stryker",
+    310764,
+    "Health care equipment"
+   ],
+   [
+    "MDT",
+    "Medtronic plc",
+    1613103,
+    "Health care equipment"
+   ],
+   [
+    "ARWR",
+    "Arrowhead Pharmaceuticals",
+    879407,
+    "Biotechnology"
+   ]
+  ],
+  "multi": [
+   [
+    "VMRK",
+    "Vivmark Residential",
+    906107,
+    "Multi-family REIT"
+   ],
+   [
+    "MAA",
+    "Mid-America Apartment Communities",
+    912595,
+    "Multi-family REIT"
+   ],
+   [
+    "CPT",
+    "Camden Property Trust",
+    906345,
+    "Multi-family REIT"
+   ],
+   [
+    "ESS",
+    "Essex Property Trust",
+    920522,
+    "Multi-family REIT"
+   ],
+   [
+    "UDR",
+    "UDR, Inc.",
+    74208,
+    "Multi-family REIT"
+   ],
+   [
+    "INVH",
+    "Invitation Homes",
+    1687229,
+    "Single-family rental REIT"
+   ],
+   [
+    "AMH",
+    "American Homes 4 Rent",
+    1562401,
+    "Single-family rental REIT"
+   ],
+   [
+    "SUI",
+    "Sun Communities",
+    912593,
+    "Other residential REIT"
+   ],
+   [
+    "ELS",
+    "Equity LifeStyle Properties",
+    895417,
+    "Other residential REIT"
+   ]
+  ]
+ },
+ "UNVER": "Not yet verified (the SEC file copy I could read was cut off): VNDA, IRT, NXRT, AIRC, ELME, VRE, BRT, CSR, AAT.",
+ "CAL": [
+  [
+   "Mon Dec 14",
+   "Oracle earnings (market sentiment on AI spending)"
+  ],
+  [
+   "Tue Dec 15",
+   "November producer prices (PPI)"
+  ],
+  [
+   "Wed Dec 16",
+   "November retail sales, industrial production"
+  ],
+  [
+   "Thu Dec 17",
+   "November housing starts and permits (Census); FDA decision on Corcept relacorilant"
+  ],
+  [
+   "Fri Dec 18",
+   "Triple witching; FDA decision on Camurus CAM2029"
+  ],
+  [
+   "Dec 22–30",
+   "FDA decisions: Mineralys, Arcellx/Gilead anito-cel, Praxis, Viatris, Cogent"
+  ],
+  [
+   "Jan 19, 2027",
+   "Comments due on the CMS Medicare Advantage proposal"
+  ],
+  [
+   "Feb 3, 2027",
+   "MAA Q4 earnings"
+  ]
+ ],
+ "PROV": [
+  [
+   "Alpaca",
+   "Free (IEX exchange only) or $99/mo full feed",
+   "Yes",
+   "Best start: free real-time prices and a streaming feed for one person"
+  ],
+  [
+   "Massive (formerly Polygon)",
+   "Starter $29/mo is 15-min delayed; real-time costs more",
+   "Yes",
+   "Strong data; sharing with others needs a business plan ($2,499/mo)"
+  ],
+  [
+   "Tiingo",
+   "Free tier; Power $30/mo",
+   "Yes",
+   "Cheap, but the licence says internal use only"
+  ],
+  [
+   "Finnhub",
+   "$49.99/mo, billed quarterly",
+   "Yes",
+   "Personal use only on market-data plans"
+  ],
+  [
+   "Twelve Data",
+   "From $29/mo",
+   "Yes",
+   "Credit-based limits"
+  ],
+  [
+   "Alpha Vantage",
+   "$49.99/mo",
+   "Limited",
+   "Free tier is only 25 requests a day"
+  ]
+ ],
+ "edition": "Weekly brief, covering events through Friday, Dec 11, 2026",
+ "headline": "Fed hikes, Medicare Advantage faces a crackdown, and apartment supply keeps shrinking",
+ "benchmarks": {
+  "health": "XLV",
+  "multi": "REZ",
+  "market": "SPY"
+ }
+}
